@@ -32,6 +32,59 @@ mkMachine { } (
     wat.thelegy.syncthing.enable = true;
     wat.thelegy.workstation.enable = true;
 
+    # Match the installed path so the updater relaunches T3 the same way.
+    boot.binfmt.registrations.appimage.interpreter =
+      let
+        appimageRun = "${pkgs.appimage-run}/bin/appimage-run";
+        t3AppImage = "${config.users.users.beinke.home}/.local/share/appimages/t3_code_beta.appimage";
+      in
+      lib.mkForce (
+        toString (
+          pkgs.writeShellScript "sirrah-appimage-launcher" ''
+            set -euo pipefail
+
+            image=$1
+            shift
+
+            if [[ "$image" != ${lib.escapeShellArg t3AppImage} ]]; then
+              exec ${appimageRun} "$image" "$@"
+            fi
+
+            # Use appimage-run only for extraction. AppRun starts from this host shell.
+            workdir=$(${pkgs.coreutils}/bin/mktemp -d)
+            trap '${pkgs.coreutils}/bin/rm -rf -- "$workdir"' EXIT
+            ${appimageRun} -x "$workdir/appdir" "$image"
+
+            export APPIMAGE="$image" APPDIR="$workdir/appdir" ARGV0="$image" OWD="$PWD"
+            "$APPDIR/AppRun" "$@"
+          ''
+        )
+      );
+
+    # T3 uses nix-ld when its extracted payload runs on the host.
+    programs.nix-ld.libraries = [
+      pkgs.alsa-lib
+      pkgs.at-spi2-core
+      pkgs.cairo
+      pkgs.cups
+      pkgs.dbus
+      pkgs.expat
+      pkgs.glib
+      pkgs.gtk3
+      pkgs.libgbm
+      pkgs.libx11
+      pkgs.libxcb
+      pkgs.libxcomposite
+      pkgs.libxdamage
+      pkgs.libxext
+      pkgs.libxfixes
+      pkgs.libxkbcommon
+      pkgs.libxrandr
+      pkgs.nspr
+      pkgs.nss
+      pkgs.pango
+    ];
+
     wat.thelegy.traefik = {
       enable = true;
       dnsProvider = "desec";
