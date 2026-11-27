@@ -43,7 +43,7 @@ mkMachine { } (
       enable = true;
       sopsSecretsFile = "matrix-synapse-keys";
     };
-    wat.thelegy.postgresql.package = pkgs.postgresql_14;
+    wat.thelegy.postgresql.package = pkgs.postgresql_18;
     wat.thelegy.mealie.enable = true;
     # wat.thelegy.stalwart = {
     #   enable = true;
