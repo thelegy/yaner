@@ -63,6 +63,7 @@
               ip = "${pkgs.iproute2}/bin/ip";
               sed = "${pkgs.gnused}/bin/sed";
               udhcpc = "${pkgs.busybox}/bin/udhcpc";
+              udevadm = "${pkgs.systemd}/bin/udevadm";
             };
 
             services.ssh-unlock-dhcp = {
@@ -84,6 +85,8 @@
                 RemainAfterExit = true;
               };
               script = ''
+                # Udev can rename the interface after its coldplug trigger returns.
+                udevadm wait --timeout=10 ${lib.escapeShellArg "/sys/class/net/${cfg.interface}"}
                 ip link set ${cfg.interface} up
                 # `{1..10}` is not ash syntax and `1 .. 10` will break with other shells
                 for i in 1 2 3 4 5 6 7 8 9 10; do
