@@ -17,7 +17,7 @@
     nixos-nftables-firewall.url = "github:thelegy/nixos-nftables-firewall/dev";
 
     qed = {
-      url = "github:thelegy/qed/tmp";
+      url = "github:thelegy/qed/dev";
       inputs.systems.follows = "systems";
     };
 

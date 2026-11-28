@@ -385,7 +385,7 @@
       },
       "original": {
         "owner": "thelegy",
-        "ref": "tmp",
+        "ref": "dev",
         "repo": "qed",
         "type": "github"
       }

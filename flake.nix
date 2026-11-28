@@ -34,7 +34,7 @@
       };
     };
     qed = {
-      url = "github:thelegy/qed/tmp";
+      url = "github:thelegy/qed/dev";
       inputs.systems.follows = "systems";
     };
     snm = {
