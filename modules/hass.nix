@@ -72,6 +72,8 @@
         };
         after = [
           "libvirtd.service"
+          # Stop the transient guest before libvirt records guests to restore.
+          "libvirt-guests.service"
         ];
         wants = [
         ];
