@@ -72,6 +72,7 @@ mkMachine { } (
       pkgs.glib
       pkgs.gtk3
       pkgs.libgbm
+      pkgs.libsecret
       pkgs.libx11
       pkgs.libxcb
       pkgs.libxcomposite
