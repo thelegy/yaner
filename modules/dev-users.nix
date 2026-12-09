@@ -1,6 +1,6 @@
 { wat, ... }:
 {
-  flake.nixosModules.janDev = wat.mkModule [ "janDev" ] (
+  flake.nixosModules.devUsers = wat.mkModule [ "devUsers" ] (
     {
       config,
       lib,

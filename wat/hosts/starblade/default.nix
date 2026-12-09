@@ -56,7 +56,7 @@ mkMachine
           "storage/ollama"
         ];
       };
-      wat.thelegy.janDev.enable = true;
+      wat.thelegy.devUsers.enable = true;
       wat.thelegy.paperless = {
         enable = true;
         dataDir = "/storage/paperless";
