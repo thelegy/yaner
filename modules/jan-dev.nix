@@ -31,36 +31,6 @@
         ];
       }) ports;
 
-      systemd.user.services = lib.mapAttrs' (
-        user: port:
-        lib.nameValuePair "t3-${user}" {
-          description = "T3 Code server for ${user}";
-          wantedBy = [ "default.target" ];
-          unitConfig.ConditionUser = user;
-          startLimitIntervalSec = 0;
-          enableDefaultPath = false;
-          serviceConfig = {
-            MemoryHigh = "60%";
-            MemoryMax = "75%";
-            MemorySwapMax = "1G";
-            Restart = "on-failure";
-            RestartSec = "15s";
-            WorkingDirectory = "%h";
-          };
-          script = ''
-            userPath="$HOME/.local/bin:$HOME/bin:$HOME/.nix-profile/bin"
-            userPath="$userPath:''${XDG_STATE_HOME:-$HOME/.local/state}/nix/profile/bin"
-            export PATH="$PATH:$userPath:/etc/profiles/per-user/${user}/bin:/run/current-system/sw/bin"
-
-            if ! host="$(tailscale ip -6)" || [[ -z "$host" ]]; then
-              echo 'Waiting for a Tailscale IPv6 address' >&2
-              exit 1
-            fi
-            exec npx --yes t3 serve --host "$host" --port ${toString port}
-          '';
-        }
-      ) ports;
-
       networking.nftables.firewall.rules.jan-dev-t3 = {
         from = [ "tailscale" ];
         to = [ "fw" ];
