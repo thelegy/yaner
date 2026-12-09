@@ -92,10 +92,6 @@
           inputs'.nixwrap.packages.wrap
         ];
       };
-
-      programs.zsh.shellInit = ''
-        eval "$(fnm env --use-on-cd)"
-      '';
     }
 
   );

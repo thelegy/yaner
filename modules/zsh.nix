@@ -46,6 +46,10 @@
         shellInit = ''
           _exists () (( $+commands[$1] ))
 
+          if {_exists fnm} {
+            eval "$(fnm env --use-on-cd --shell zsh)"
+          }
+
           # Disable new-user configuration
           zsh-newuser-install() { :; }
 
