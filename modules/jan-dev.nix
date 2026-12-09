@@ -17,6 +17,7 @@
     in
     {
       wat.thelegy.zsh.enable = lib.mkDefault true;
+      programs.nix-ld.enable = true;
 
       users.users = lib.mapAttrs (_: _: {
         isNormalUser = true;
@@ -37,10 +38,7 @@
           wantedBy = [ "default.target" ];
           unitConfig.ConditionUser = user;
           startLimitIntervalSec = 0;
-          path = [
-            pkgs.nodejs
-            pkgs.tailscale
-          ];
+          enableDefaultPath = false;
           serviceConfig = {
             MemoryHigh = "60%";
             MemoryMax = "75%";
@@ -50,6 +48,10 @@
             WorkingDirectory = "%h";
           };
           script = ''
+            userPath="$HOME/.local/bin:$HOME/bin:$HOME/.nix-profile/bin"
+            userPath="$userPath:''${XDG_STATE_HOME:-$HOME/.local/state}/nix/profile/bin"
+            export PATH="$PATH:$userPath:/etc/profiles/per-user/${user}/bin:/run/current-system/sw/bin"
+
             if ! host="$(tailscale ip -6)" || [[ -z "$host" ]]; then
               echo 'Waiting for a Tailscale IPv6 address' >&2
               exit 1
