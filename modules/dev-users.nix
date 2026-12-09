@@ -8,6 +8,7 @@
       ...
     }:
     let
+      inherit (config.networking) fqdn;
       ports = {
         jan-dev1 = 43801;
         jan-dev2 = 43802;
@@ -31,10 +32,21 @@
         ];
       }) ports;
 
-      networking.nftables.firewall.rules.jan-dev-t3 = {
-        from = [ "tailscale" ];
-        to = [ "fw" ];
-        allowedTCPPorts = lib.attrValues ports;
+      wat.thelegy.traefik.dynamicConfigs.dev-users.http = {
+        middlewares.dev-users-private.ipAllowList.sourceRange =
+          config.networking.nftables.firewall.zones.tailscale-range.ipv6Addresses;
+
+        services = lib.mapAttrs (_: port: {
+          loadBalancer.servers = [ { url = "http://127.0.0.1:${toString port}"; } ];
+        }) ports;
+
+        routers = lib.mapAttrs (user: _: {
+          rule = "Host(`t3-${lib.removePrefix "jan-" user}.${fqdn}`)";
+          middlewares = [ "dev-users-private@file" ];
+          service = user;
+          tls.certResolver = "letsencrypt";
+          tls.domains = [ { main = "*.${fqdn}"; } ];
+        }) ports;
       };
     }
   );
