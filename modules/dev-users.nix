@@ -31,6 +31,7 @@
         packages = [
           pkgs.direnv
           pkgs.fnm
+          pkgs.github-cli
           pkgs.nodejs
         ];
       }) ports;
