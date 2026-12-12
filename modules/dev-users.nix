@@ -15,6 +15,9 @@
         jan-dev3 = 43803;
         jan-dev4 = 43804;
       };
+      backendPorts = ports // {
+        beinke = 43800;
+      };
     in
     {
       wat.thelegy.zsh.enable = lib.mkDefault true;
@@ -44,7 +47,7 @@
 
         services = lib.mapAttrs (_: port: {
           loadBalancer.servers = [ { url = "http://127.0.0.1:${toString port}"; } ];
-        }) ports;
+        }) backendPorts;
 
         routers = lib.mapAttrs (user: _: {
           rule = "Host(`t3-${lib.removePrefix "jan-" user}.${fqdn}`)";
@@ -55,7 +58,7 @@
           service = user;
           tls.certResolver = "letsencrypt";
           tls.domains = [ { main = "*.${fqdn}"; } ];
-        }) ports;
+        }) backendPorts;
       };
     }
   );
