@@ -33,6 +33,8 @@
           pkgs.fnm
           pkgs.github-cli
           pkgs.nodejs
+          pkgs.tmux
+          pkgs.uv
         ];
       }) ports;
 
