@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title">
+  <title id="title">yaner</title>
+  <path fill="#142343" stroke="#5279b9" stroke-width="3"
+    d="M58 5Q64 2 70 5L112 29Q118 32 118 39V89Q118 96 112 99L70 123Q64 126 58 123L16 99Q10 96 10 89V39Q10 32 16 29Z"/>
+  <g fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#78adff" d="M64 64V105M64 89L45 78M64 89L83 78"/>
+    <path stroke="#5ce4de" d="M64 64L28.5 43.5M42 51.3V30M42 51.3L23 62"/>
+    <path stroke="#e1f3ff" d="M64 64L99.5 43.5M86 51.3V30M86 51.3L105 62"/>
+  </g>
+</svg>
