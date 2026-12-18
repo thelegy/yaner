@@ -40,8 +40,8 @@
           port = 21254;
           database.createLocally = true;
           credentialsFile = lib.mkIf cfg.oidc.enable config.sops.secrets.${cfg.sopsSecretsFile}.path;
-          extraOptions = [ "--forwarded-allow-ips=127.0.0.1" ];
           settings = {
+            FORWARDED_ALLOW_IPS = "127.0.0.1";
             BASE_URL = "https://${cfg.domain}";
             ALLOW_SIGNUP = "false";
             TZ = config.time.timeZone;

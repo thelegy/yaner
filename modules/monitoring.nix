@@ -81,7 +81,7 @@
             forward_to = [loki.relabel.journal.receiver]
             labels = {
               job = "journal",
-              job = env("HOSTNAME"),
+              job = sys.env("HOSTNAME"),
             }
             max_age = "12h"
           }
