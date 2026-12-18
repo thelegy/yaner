@@ -21,9 +21,12 @@ mkMachine
 
       system.stateVersion = "24.11";
 
-      # fpdf2 2.8.9's resized-image fixture differs with this Pillow build.
       nixpkgs.overlays = [
         (final: prev: {
+          # Stable marks Cloud Hypervisor 53.1 insecure, and libvirt pulls it in via virtchd.
+          cloud-hypervisor = inputs.nixpkgs.legacyPackages.${prev.stdenv.hostPlatform.system}.cloud-hypervisor;
+
+          # fpdf2 2.8.9's resized-image fixture differs with this Pillow build.
           pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
             (pythonFinal: pythonPrev: {
               fpdf2 = pythonPrev.fpdf2.overridePythonAttrs (old: {
